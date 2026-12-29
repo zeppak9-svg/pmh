@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Opening Ceremony | Prime Media House &amp; Dawood Scents</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#050505',
+                        navy: {
+                            950: '#040C18',
+                            900: '#08172E',
+                            800: '#0A1D37',
+                            700: '#122C52',
+                        },
+                        crimson: {
+                            500: '#E62E35',
+                            600: '#D61F26',
+                            700: '#A11217',
+                        },
+                        gold: {
+                            100: '#FFF4CC',
+                            200: '#FBE38E',
+                            300: '#FFD700',
+                            400: '#F5C542',
+                            500: '#C99E1F',
+                        },
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Rotating Conic Gradient Border Angle */
+        @property --border-angle {
+            syntax: '<angle>';
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 15%, #0A1D37 0%, #08172E 42%, #050505 100%);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            perspective: 1600px;
+        }
+
+        /* Moving Aurora Background Beams */
+        .aurora-layer {
+            position: fixed;
+            inset: -25%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 46% 36% at 15% 20%, rgba(214, 31, 38, 0.28), transparent 70%),
+                radial-gradient(ellipse 48% 40% at 85% 25%, rgba(255, 215, 0, 0.22), transparent 70%),
+                radial-gradient(ellipse 62% 48% at 50% 85%, rgba(10, 29, 55, 0.78), transparent 70%);
+            filter: blur(55px);
+            animation: auroraDrift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(3%, -2.5%) rotate(3deg) scale(1.07); }
+            100% { transform: translate(-3%, 3%) rotate(-2deg) scale(1.02); }
+        }
+
+        /* Ambient Sparks & Confetti Canvas */
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Rotating Tricolor Conic-Gradient Border (Navy, Crimson, Gold) */
+        .rotating-border {
+            position: relative;
+            border-radius: 26px;
+            padding: 3px;
+            background: conic-gradient(
+                from var(--border-angle),
+                #08172E 0deg,
+                #F5C542 55deg,
+                #FFD700 95deg,
+                #D61F26 155deg,
+                #E62E35 190deg,
+                #0A1D37 245deg,
+                #FFD700 305deg,
+                #08172E 360deg
+            );
+            animation: rotateBorder 5.5s linear infinite;
+            box-shadow:
+                0 32px 85px -16px rgba(0, 0, 0, 0.94),
+                0 0 42px rgba(255, 215, 0, 0.22),
+                0 0 34px rgba(214, 31, 38, 0.22);
+            transition: transform 0.16s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes rotateBorder {
+            to { --border-angle: 360deg; }
+        }
+
+        .card-inner {
+            background:
+                radial-gradient(circle at 0% 0%, rgba(10, 29, 55, 0.95) 0%, transparent 46%),
+                radial-gradient(circle at 100% 0%, rgba(245, 197, 66, 0.16) 0%, transparent 46%),
+                radial-gradient(circle at 50% 100%, rgba(214, 31, 38, 0.16) 0%, transparent 52%),
+                linear-gradient(165deg, #0A1D37 0%, #08172E 50%, #050505 100%);
+            border-radius: 23px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Holographic Diagonal Sheen Sweep */
+        .card-inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -150%;
+            width: 85%;
+            height: 200%;
+            background: linear-gradient(
+                105deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.04) 40%,
+                rgba(255, 215, 0, 0.13) 50%,
+                rgba(255, 255, 255, 0.05) 60%,
+                transparent 80%
+            );
+            transform: rotate(22deg);
+            animation: cardSheenSweep 6.8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes cardSheenSweep {
+            0% { left: -150%; }
+            36% { left: 170%; }
+            100% { left: 170%; }
+        }
+
+        /* Perforated Royal Ticket Divider */
+        .ticket-divider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin: 1.5rem -1.25rem;
+        }
+        @media (min-width: 640px) {
+            .ticket-divider { margin: 1.75rem -2rem; }
+        }
+        @media (min-width: 768px) {
+            .ticket-divider { margin: 1.75rem -2.75rem; }
+        }
+        .ticket-divider::before {
+            content: '';
+            flex: 1;
+            border-top: 2px dashed rgba(255, 215, 0, 0.45);
+        }
+        .ticket-notch-left, .ticket-notch-right {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #060D1A;
+            border: 2px solid rgba(255, 215, 0, 0.55);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        .ticket-notch-left { margin-left: -13px; border-left-color: transparent; }
+        .ticket-notch-right { margin-right: -13px; border-right-color: transparent; }
+
+        /* Pulsing Aura Rings Behind Logos */
+        .logo-pulse-ring {
+            position: relative;
+        }
+        .logo-pulse-ring::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 18px;
+            z-index: -1;
+            opacity: 0.7;
+            animation: ringPulse 2.8s ease-in-out infinite;
+        }
+        .logo-pulse-crimson::after {
+            border: 1.5px solid rgba(214, 31, 38, 0.8);
+            box-shadow: 0 0 18px rgba(214, 31, 38, 0.45);
+        }
+        .logo-pulse-gold::after {
+            border: 1.5px solid rgba(255, 215, 0, 0.8);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+            animation-delay: 1.4s;
+        }
+        @keyframes ringPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.06); opacity: 0.95; }
+        }
+
+        /* VIP Ribbon Badge */
+        .vip-badge {
+            background: linear-gradient(90deg, rgba(214, 31, 38, 0.94), rgba(245, 197, 66, 0.96), rgba(214, 31, 38, 0.94));
+            background-size: 200% auto;
+            animation: textShimmer 4s linear infinite;
+            box-shadow: 0 0 22px rgba(255, 215, 0, 0.35), 0 0 14px rgba(214, 31, 38, 0.4);
+        }
+
+        /* Ornate Corner Flourish Draw Animation */
+        .corner-path {
+            stroke-dasharray: 90;
+            stroke-dashoffset: 90;
+            animation: drawCorner 1.6s ease-out forwards;
+        }
+        @keyframes drawCorner {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Shimmering Gold Metallic Text */
+        .gold-shimmer-text {
+            background: linear-gradient(120deg, #F5C542 0%, #FFD700 28%, #FFF8D6 50%, #F5C542 72%, #C99E1F 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 4s linear infinite;
+        }
+
+        @keyframes textShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* Pulsing Shimmer CTA Button */
+        .open-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #D61F26 0%, #F5C542 52%, #FFD700 100%);
+            background-size: 200% 200%;
+            box-shadow: 0 12px 38px rgba(255, 215, 0, 0.38), 0 0 26px rgba(214, 31, 38, 0.4);
+            animation: btnPulse 2.3s ease-in-out infinite;
+        }
+
+        .open-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: skewX(-24deg);
+            animation: shimmerSweep 2.6s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); box-shadow: 0 16px 46px rgba(255, 215, 0, 0.52), 0 0 34px rgba(214, 31, 38, 0.5); }
+        }
+
+        @keyframes shimmerSweep {
+            0% { left: -130%; }
+            58% { left: 145%; }
+            100% { left: 145%; }
+        }
+
+        /* Animated Tricolor Divider */
+        .tricolor-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #0A1D37 14%, #D61F26 38%, #FFD700 50%, #D61F26 62%, #0A1D37 86%, transparent 100%);
+            background-size: 200% 100%;
+            animation: dividerGlow 4.5s linear infinite;
+        }
+
+        @keyframes dividerGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Two-Stage Transitions */
+        .landing-exit {
+            opacity: 0;
+            transform: scale(0.9) rotateX(12deg);
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-enter-hidden {
+            opacity: 0;
+            transform: scale(0.86) rotateY(-10deg) translateY(32px);
+            pointer-events: none;
+        }
+
+        .card-enter-visible {
+            opacity: 1;
+            transform: scale(1) rotateY(0deg) translateY(0);
+            pointer-events: auto;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Staggered Reveal Elements */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gentle Logo Float */
+        .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+        .float-slow-delay { animation: floatSlow 5s ease-in-out infinite 1.3s; }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Glassmorphic Countdown Tile */
+        .glass-tile {
+            background: rgba(8, 23, 46, 0.72);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Print / Save PDF Styling */
+        @media print {
+            @page { size: A4 portrait; margin: 8mm; }
+            body {
+                background: #050505 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 0 !important;
+            }
+            .aurora-layer, #fxCanvas, #landingScreen, .no-print, #shareModal, #editTimeModal, #toast {
+                display: none !important;
+            }
+            #mainCardSection {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .rotating-border {
+                transform: none !important;
+                animation: none !important;
+                background: linear-gradient(135deg, #FFD700, #D61F26, #0A1D37) !important;
+                box-shadow: none !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .gold-shimmer-text {
+                animation: none !important;
+                background: none !important;
+                -webkit-text-fill-color: #FFD700 !important;
+                color: #FFD700 !important;
+            }
+            .card-inner::before, .logo-pulse-ring::after {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-montserrat antialiased min-h-screen flex flex-col items-center justify-center py-6 px-3 sm:py-10 sm:px-5 relative">
+
+    <!-- Moving Aurora Background Beams -->
+    <div class="aurora-layer"></div>
+
+    <!-- Ambient Sparks + 160-Piece Confetti Canvas -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- ==========================================
+         STAGE 1: LANDING ENVELOPE / VIP PASS SCREEN
+         ========================================== -->
+    <section id="landingScreen" class="relative z-10 w-full max-w-lg mx-auto transition-all duration-700">
+        <div class="rotating-border">
+            <div class="card-inner p-6 sm:p-10 text-center">
+
+                <!-- Ornate SVG Corners -->
+                <svg class="absolute top-3 left-3 w-9 h-9 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M2 38 V6 Q2 2 6 2 H38" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="8" cy="8" r="2.5" fill="#D61F26"/>
+                </svg>
+                <svg class="absolute top-3 right-3 w-9 h-9 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M38 38 V6 Q38 2 34 2 H2" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="32" cy="8" r="2.5" fill="#D61F26"/>
+                </svg>
+                <svg class="absolute bottom-3 left-3 w-9 h-9 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M2 2 V34 Q2 38 6 38 H38" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="8" cy="32" r="2.5" fill="#FFD700"/>
+                </svg>
+                <svg class="absolute bottom-3 right-3 w-9 h-9 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M38 2 V34 Q38 38 34 38 H2" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="32" cy="32" r="2.5" fill="#FFD700"/>
+                </svg>
+
+                <!-- Glowing Dual-Brand Emblem Showcase -->
+                <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6">
+                    <!-- Prime Media House Inline SVG Emblem -->
+                    <div class="float-slow logo-pulse-ring logo-pulse-crimson bg-white rounded-xl p-2 shadow-[0_10px_28px_rgba(0,0,0,0.55)] border-2 border-crimson-600/85 w-28 sm:w-32 flex items-center justify-center">
+                        <svg class="w-full h-16 sm:h-[74px]" viewBox="0 0 140 105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prime Media House Emblem">
+                            <path d="M18 76 C-2 50, 14 14, 68 8 C104 4, 124 18, 114 36 C106 20, 84 12, 58 18 C26 25, 14 52, 28 72 C40 88, 66 90, 86 78 C64 98, 30 94, 18 76 Z" fill="#D61F26"/>
+                            <path d="M34 22 L92 10 L98 26 L40 38 Z" fill="#08172E"/>
+                            <path d="M46 20 L55 18 L49 35 L40 37 Z" fill="#FFFFFF"/>
+                            <path d="M66 16 L75 14 L69 31 L60 33 Z" fill="#FFFFFF"/>
+                            <path d="M34 40 H78 C100 40, 108 52, 108 66 C108 80, 96 90, 78 90 H54 V100 H34 V40 Z" fill="#08172E"/>
+                            <path d="M54 51 V79 H76 C87 79, 91 72, 91 65 C91 58, 86 51, 76 51 H54 Z" fill="#FFFFFF"/>
+                            <polygon points="61,55 82,65 61,75" fill="#D61F26"/>
+                        </svg>
+                    </div>
+
+                    <span class="w-9 h-9 rounded-full bg-gradient-to-br from-crimson-600 via-navy-800 to-gold-300 p-[2px] flex items-center justify-center shrink-0 shadow-lg">
+                        <span class="w-full h-full rounded-full bg-obsidian flex items-center justify-center text-gold-300 text-sm font-playfair italic font-bold">&amp;</span>
+                    </span>
+
+                    <!-- Dawood Scents Inline SVG Emblem -->
+                    <div class="float-slow-delay logo-pulse-ring logo-pulse-gold bg-obsidian rounded-xl p-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.65)] border-2 border-gold-400/90 w-28 sm:w-32 flex items-center justify-center">
+                        <svg class="w-full h-16 sm:h-[74px]" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dawood Scents Emblem">
+                            <polygon points="60,4 73,14 60,24 47,14" stroke="#FFD700" stroke-width="2.2" fill="none"/>
+                            <path d="M26 88 A38 38 0 1 1 94 88" stroke="#FFD700" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                            <text x="60" y="79" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="48" fill="#FFD700">D</text>
+                            <path d="M58 72 C63 63, 69 62, 71 65 C69 69, 64 72, 58 72 Z" fill="#050505" stroke="#FFD700" stroke-width="1.5"/>
+                            <text x="60" y="102" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="8.5" letter-spacing="1.4" fill="#F5C542">DAWOOD SCENTS</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- VIP Badge & Shimmering Title -->
+                <div class="inline-flex items-center gap-1.5 vip-badge text-obsidian font-cinzel text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.26em] px-4 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-crown text-[10px]"></i>
+                    VIP Invitation Pass
+                </div>
+                <p class="text-[10px] sm:text-xs uppercase tracking-[0.34em] text-crimson-500 font-bold mb-2">
+                    Exclusive Launch Event
+                </p>
+                <h1 class="font-cinzel text-2xl sm:text-3xl font-extrabold gold-shimmer-text leading-tight mb-2">
+                    You Are Cordially Invited
+                </h1>
+                <p class="font-playfair italic text-sm sm:text-base text-white/85 mb-5">
+                    Grand Opening Ceremony — Prime Media House &amp; Dawood Scents
+                </p>
+
+                <div class="tricolor-divider w-3/4 mx-auto mb-6"></div>
+
+                <!-- Optional Guest Name Input (Pre-filled from ?name=) -->
+                <div class="mb-5">
+                    <label for="landingGuestInput" class="block text-[11px] uppercase tracking-[0.2em] text-gold-200 mb-2">
+                        Enter your name for a personalized pass
+                    </label>
+                    <input
+                        id="landingGuestInput"
+                        type="text"
+                        placeholder="e.g., Honored Guest or Ali Khan"
+                        class="w-full bg-obsidian/90 border border-gold-400/45 focus:border-gold-300 rounded-xl px-4 py-3 text-center text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-300/35 transition"
+                    >
+                </div>
+
+                <!-- Pulsing Shimmer Open Button -->
+                <button
+                    id="openInvitationBtn"
+                    type="button"
+                    class="open-btn w-full rounded-2xl py-3.5 px-6 text-white font-cinzel text-sm sm:text-base font-bold uppercase tracking-[0.22em] flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    Open Invitation
+                </button>
+
+                <p class="text-[10px] text-gray-400 uppercase tracking-[0.25em] mt-5">
+                    Hosted by Muhammad Dawood
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STAGE 2: MAIN INVITATION CARD (ROYAL TICKET)
+         ========================================== -->
+    <main id="mainCardSection" class="relative z-10 w-full max-w-3xl mx-auto hidden card-enter-hidden">
+
+        <div id="tiltCard" class="rotating-border">
+            <div class="card-inner p-5 sm:p-8 md:p-11 text-center">
+
+                <!-- Ornate SVG Corner Flourishes -->
+                <svg class="absolute top-3 left-3 w-11 h-11 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M2 38 V6 Q2 2 6 2 H38" stroke="currentColor" stroke-width="2"/>
+                    <path class="corner-path" d="M8 22 V10 Q8 8 10 8 H22" stroke="#D61F26" stroke-width="1.5"/>
+                    <circle cx="8" cy="8" r="2.2" fill="#FFD700"/>
+                </svg>
+                <svg class="absolute top-3 right-3 w-11 h-11 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M38 38 V6 Q38 2 34 2 H2" stroke="currentColor" stroke-width="2"/>
+                    <path class="corner-path" d="M32 22 V10 Q32 8 30 8 H18" stroke="#D61F26" stroke-width="1.5"/>
+                    <circle cx="32" cy="8" r="2.2" fill="#FFD700"/>
+                </svg>
+                <svg class="absolute bottom-3 left-3 w-11 h-11 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M2 2 V34 Q2 38 6 38 H38" stroke="currentColor" stroke-width="2"/>
+                    <path class="corner-path" d="M8 18 V30 Q8 32 10 32 H22" stroke="#D61F26" stroke-width="1.5"/>
+                    <circle cx="8" cy="32" r="2.2" fill="#FFD700"/>
+                </svg>
+                <svg class="absolute bottom-3 right-3 w-11 h-11 text-gold-300/80" viewBox="0 0 40 40" fill="none">
+                    <path class="corner-path" d="M38 2 V34 Q38 38 34 38 H2" stroke="currentColor" stroke-width="2"/>
+                    <path class="corner-path" d="M32 18 V30 Q32 32 30 32 H18" stroke="#D61F26" stroke-width="1.5"/>
+                    <circle cx="32" cy="32" r="2.2" fill="#FFD700"/>
+                </svg>
+
+                <!-- Top VIP Ribbon Badge -->
+                <div class="reveal mb-5" data-delay="40">
+                    <span class="inline-flex items-center gap-2 vip-badge text-obsidian font-cinzel text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.28em] px-5 py-1.5 rounded-full">
+                        <i class="fa-solid fa-crown text-xs"></i>
+                        VIP Launch Pass &bull; Admit One
+                        <i class="fa-solid fa-star text-[9px]"></i>
+                    </span>
+                </div>
+
+                <!-- Dual-Brand Inline SVG Showcase -->
+                <div class="reveal grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4 mb-6" data-delay="100">
+                    <!-- Prime Media House Full Custom Inline SVG -->
+                    <div class="float-slow logo-pulse-ring logo-pulse-crimson bg-white rounded-2xl px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.6)] border-2 border-crimson-600/85 flex flex-col items-center justify-center">
+                        <svg class="w-full max-w-[235px] h-auto" viewBox="0 0 320 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prime Media House Logo">
+                            <path d="M18 82 C-2 55, 16 14, 72 8 C110 4, 132 18, 122 38 C114 21, 90 12, 62 18 C28 26, 15 56, 30 78 C42 96, 70 98, 92 84 C68 106, 32 102, 18 82 Z" fill="#D61F26"/>
+                            <path d="M36 22 L96 10 L102 28 L42 40 Z" fill="#08172E"/>
+                            <path d="M48 20 L58 18 L52 37 L42 39 Z" fill="#FFFFFF"/>
+                            <path d="M68 16 L78 14 L72 33 L62 35 Z" fill="#FFFFFF"/>
+                            <path d="M88 12 L96 10 L90 29 L82 31 Z" fill="#FFFFFF"/>
+                            <path d="M36 42 H82 C106 42, 114 55, 114 70 C114 85, 102 96, 82 96 H56 V108 H36 V42 Z" fill="#08172E"/>
+                            <path d="M56 54 V84 H80 C92 84, 96 77, 96 69 C96 61, 90 54, 80 54 H56 Z" fill="#FFFFFF"/>
+                            <polygon points="64,58 86,69 64,80" fill="#D61F26"/>
+                            <text x="128" y="66" font-family="Montserrat, sans-serif" font-weight="800" font-size="42" letter-spacing="1" fill="#08172E">PR</text>
+                            <rect x="195" y="34" width="11" height="32" fill="#08172E"/>
+                            <rect x="195" y="21" width="11" height="9" fill="#D61F26"/>
+                            <text x="212" y="66" font-family="Montserrat, sans-serif" font-weight="800" font-size="42" letter-spacing="1" fill="#08172E">ME</text>
+                            <line x1="126" y1="81" x2="150" y2="81" stroke="#D61F26" stroke-width="3.5"/>
+                            <text x="155" y="86" font-family="Montserrat, sans-serif" font-weight="700" font-size="14" letter-spacing="2.2" fill="#08172E">MEDIA HOUSE</text>
+                            <line x1="286" y1="81" x2="310" y2="81" stroke="#D61F26" stroke-width="3.5"/>
+                            <path d="M128 104 Q210 92 296 104" stroke="#08172E" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M155 109 Q228 99 306 108" stroke="#D61F26" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <p class="text-[8px] font-semibold text-navy-900 tracking-wide mt-1">
+                            Software Solutions <span class="text-crimson-600">|</span> Media Services <span class="text-crimson-600">|</span> Printing <span class="text-crimson-600">|</span> Digital Marketing
+                        </p>
+                    </div>
+
+                    <!-- Center Emblem Divider -->
+                    <div class="flex sm:flex-col items-center justify-center gap-2">
+                        <span class="w-10 sm:w-[2px] h-[2px] sm:h-7 bg-gradient-to-r sm:bg-gradient-to-b from-transparent to-gold-300"></span>
+                        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-crimson-600 via-navy-800 to-gold-300 p-[2px] flex items-center justify-center shadow-lg">
+                            <span class="w-full h-full rounded-full bg-obsidian flex items-center justify-center font-playfair italic text-gold-300 text-base font-bold">&amp;</span>
+                        </span>
+                        <span class="w-10 sm:w-[2px] h-[2px] sm:h-7 bg-gradient-to-l sm:bg-gradient-to-t from-transparent to-gold-300"></span>
+                    </div>
+
+                    <!-- Dawood Scents Full Custom Inline SVG -->
+                    <div class="float-slow-delay logo-pulse-ring logo-pulse-gold bg-obsidian rounded-2xl px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.7)] border-2 border-gold-400/90 flex flex-col items-center justify-center">
+                        <svg class="w-full max-w-[165px] h-auto" viewBox="0 0 180 138" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dawood Scents Logo">
+                            <defs>
+                                <linearGradient id="dsGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFD700"/>
+                                    <stop offset="50%" stop-color="#FFF2AA"/>
+                                    <stop offset="100%" stop-color="#F5C542"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Diamond Crown -->
+                            <polygon points="90,4 108,18 90,32 72,18" stroke="url(#dsGoldGrad)" stroke-width="2.5" fill="none"/>
+                            <polygon points="90,8 100,18 90,28 80,18" stroke="url(#dsGoldGrad)" stroke-width="1.2" fill="none"/>
+                            <path d="M118 8 L120 13 L125 15 L120 17 L118 22 L116 17 L111 15 L116 13 Z" fill="#FFD700"/>
+                            <path d="M126 22 L127.5 25 L130.5 26.5 L127.5 28 L126 31 L124.5 28 L121.5 26.5 L124.5 25 Z" fill="#F5C542"/>
+                            <!-- Golden Ring -->
+                            <path d="M46 110 A50 50 0 1 1 134 110" stroke="url(#dsGoldGrad)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                            <!-- Bold Serif D -->
+                            <text x="90" y="100" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="68" fill="url(#dsGoldGrad)">D</text>
+                            <!-- Leaf Motif -->
+                            <path d="M88 92 C94 80, 102 78, 105 82 C102 88, 95 92, 88 92 Z" fill="#050505" stroke="#FFD700" stroke-width="1.8"/>
+                            <path d="M86 96 C96 94, 103 97, 105 102 C98 104, 91 101, 86 96 Z" fill="#050505" stroke="#FFD700" stroke-width="1.6"/>
+                            <!-- Brand Name -->
+                            <text x="90" y="128" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="15.5" letter-spacing="2" fill="url(#dsGoldGrad)">DAWOOD SCENTS</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Grand Opening Headline -->
+                <div class="reveal mb-5" data-delay="220">
+                    <p class="text-[10px] sm:text-xs uppercase tracking-[0.38em] text-crimson-500 font-bold mb-1.5">
+                        Together We Celebrate
+                    </p>
+                    <h1 class="font-cinzel text-2xl sm:text-4xl font-extrabold gold-shimmer-text tracking-wider leading-tight">
+                        GRAND OPENING CEREMONY
+                    </h1>
+                </div>
+
+                <!-- Personalized Guest Greeting Banner -->
+                <div class="reveal mb-5" data-delay="340">
+                    <div class="inline-block bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 border border-gold-300/60 rounded-2xl px-6 sm:px-9 py-3 shadow-[0_0_28px_rgba(255,215,0,0.18)]">
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-gold-200 block mb-0.5">Specially Invited</span>
+                        <p id="cardGuestBanner" class="font-playfair italic text-xl sm:text-3xl font-bold text-white">
+                            Honored Guest
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Elegant English Invitation Message -->
+                <div class="reveal mb-4" data-delay="440">
+                    <p class="text-xs sm:text-sm md:text-[15px] text-gray-200 max-w-xl mx-auto leading-relaxed font-light">
+                        With immense pride and joy, we cordially invite you to join us for the Grand Opening of
+                        <strong class="text-gold-300 font-semibold">Prime Media House</strong> and
+                        <strong class="text-gold-300 font-semibold">Dawood Scents</strong>.
+                        Come celebrate an inspiring new chapter where creative digital innovation meets the timeless artistry of luxury fragrances. Your presence will make this milestone truly unforgettable.
+                    </p>
+                </div>
+
+                <!-- Perforated Royal Ticket Divider -->
+                <div class="reveal ticket-divider" data-delay="520">
+                    <span class="ticket-notch-left"></span>
+                    <span class="mx-3 text-[9px] uppercase tracking-[0.3em] text-gold-300/80 font-semibold whitespace-nowrap">Official Event Pass</span>
+                    <span class="ticket-notch-right"></span>
+                </div>
+
+                <!-- Live Animated Countdown Timer -->
+                <div class="reveal mb-6" data-delay="600">
+                    <p class="text-[10px] uppercase tracking-[0.3em] text-gold-200 mb-3">Countdown to Launch Day</p>
+                    <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3.5 max-w-md mx-auto">
+                        <div class="glass-tile rounded-xl py-3 px-1">
+                            <span id="cd-days" class="block font-cinzel text-2xl sm:text-3xl font-bold text-white">00</span>
+                            <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-200">Days</span>
+                        </div>
+                        <div class="glass-tile rounded-xl py-3 px-1 border-crimson-600/55">
+                            <span id="cd-hours" class="block font-cinzel text-2xl sm:text-3xl font-bold gold-shimmer-text">00</span>
+                            <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-300">Hours</span>
+                        </div>
+                        <div class="glass-tile rounded-xl py-3 px-1">
+                            <span id="cd-minutes" class="block font-cinzel text-2xl sm:text-3xl font-bold text-white">00</span>
+                            <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-200">Minutes</span>
+                        </div>
+                        <div class="glass-tile rounded-xl py-3 px-1 border-crimson-600/55">
+                            <span id="cd-seconds" class="block font-cinzel text-2xl sm:text-3xl font-bold gold-shimmer-text">00</span>
+                            <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-300">Seconds</span>
+                        </div>
+                    </div>
+                    <p id="countdownDone" class="hidden font-playfair italic text-gold-300 text-lg mt-2">
+                        Today is the Grand Opening! We warmly welcome you.
+                    </p>
+                </div>
+
+                <!-- Event Details Grid -->
+                <div class="reveal grid grid-cols-1 sm:grid-cols-3 gap-3 bg-obsidian/70 border border-gold-400/25 rounded-2xl p-4 mb-6" data-delay="700">
+                    <!-- Date -->
+                    <div class="flex flex-col items-center justify-center sm:border-r border-white/10 pb-3 sm:pb-0 border-b sm:border-b-0">
+                        <div class="w-9 h-9 rounded-full bg-crimson-600/20 border border-crimson-500/60 flex items-center justify-center text-crimson-500 mb-1.5 animate-pulse">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gold-200">Date</span>
+                        <span class="text-xs sm:text-sm text-white font-semibold mt-0.5">Friday, January 1, 2027</span>
+                    </div>
+
+                    <!-- Time (Editable) -->
+                    <div class="flex flex-col items-center justify-center sm:border-r border-white/10 pb-3 sm:pb-0 border-b sm:border-b-0 relative">
+                        <div class="w-9 h-9 rounded-full bg-gold-300/15 border border-gold-300/60 flex items-center justify-center text-gold-300 mb-1.5">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gold-200">Time</span>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span id="displayEventTime" class="text-xs sm:text-sm text-white font-semibold">2:00 PM Onwards</span>
+                            <button id="openEditTimeBtn" type="button" title="Edit Event Time" class="no-print text-gold-300 hover:text-white text-[11px] transition cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Venue -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="w-9 h-9 rounded-full bg-crimson-600/20 border border-crimson-500/60 flex items-center justify-center text-crimson-500 mb-1.5">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-gold-200">Venue</span>
+                        <span class="text-xs sm:text-sm text-white font-semibold mt-0.5 leading-snug">
+                            Khan Baba Plaza, Kholader Chowk, Charsadda
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Host Signature -->
+                <div class="reveal pt-2" data-delay="820">
+                    <div class="tricolor-divider w-3/5 mx-auto mb-5"></div>
+                    <div class="inline-block px-6 sm:px-10 py-3">
+                        <p class="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-crimson-500 font-bold mb-1">Warm Regards</p>
+                        <p class="font-playfair italic text-2xl sm:text-3xl font-bold gold-shimmer-text">
+                            Muhammad Dawood
+                        </p>
+                        <svg class="w-48 h-3 mx-auto mt-1.5" viewBox="0 0 200 12" fill="none">
+                            <path d="M4 6 Q50 1 100 6 T196 6" stroke="#FFD700" stroke-width="1.6" stroke-linecap="round"/>
+                            <circle cx="100" cy="6" r="2.5" fill="#D61F26"/>
+                        </svg>
+                        <p class="text-[10px] sm:text-xs text-gray-300 tracking-wider mt-1">
+                            Founder &amp; CEO — Prime Media House &amp; Dawood Scents
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Action Bar (Hidden in Print) -->
+        <div class="no-print mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <button id="replayBtn" type="button" class="bg-navy-800 hover:bg-navy-700 border border-gold-400/55 text-gold-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-rotate-right"></i>
+                Replay Animation
+            </button>
+            <button id="openShareModalBtn" type="button" class="bg-gradient-to-r from-gold-400 to-gold-200 hover:brightness-110 text-obsidian font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                Create Guest Link / Share
+            </button>
+            <button id="printBtn" type="button" class="bg-gradient-to-r from-crimson-600 to-crimson-500 hover:brightness-110 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-print"></i>
+                Print / Save PDF
+            </button>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         MODAL 1: CREATE GUEST LINK & WHATSAPP SHARE
+         ========================================== -->
+    <div id="shareModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-navy-900 border border-gold-300/60 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                <h3 class="font-cinzel text-base font-bold text-gold-300 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-crimson-500"></i>
+                    Create Personalized Guest Link
+                </h3>
+                <button id="closeShareModalBtn" type="button" class="text-gray-300 hover:text-white transition p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="shareGuestInput" class="block text-[11px] uppercase tracking-wider text-gold-200 mb-1.5">
+                        Guest Name
+                    </label>
+                    <input
+                        id="shareGuestInput"
+                        type="text"
+                        placeholder="e.g., Tariq Ahmed"
+                        class="w-full bg-obsidian border border-gold-400/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-300"
+                    >
+                </div>
+
+                <div>
+                    <label for="generatedUrlBox" class="block text-[11px] uppercase tracking-wider text-gray-300 mb-1.5">
+                        Personalized Invitation URL
+                    </label>
+                    <div class="flex gap-2">
+                        <input
+                            id="generatedUrlBox"
+                            type="text"
+                            readonly
+                            class="w-full bg-obsidian/85 border border-white/20 rounded-xl px-3 py-2 text-xs text-gold-200 focus:outline-none"
+                        >
+                        <button id="copyUrlBtn" type="button" class="bg-navy-700 hover:bg-navy-800 border border-gold-400/50 text-gold-200 px-3.5 rounded-xl text-xs font-semibold shrink-0 cursor-pointer transition">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <button id="sendWhatsAppBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Share on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 2: QUICK EDIT EVENT TIME
+         ========================================== -->
+    <div id="editTimeModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-navy-900 border border-gold-300/60 rounded-2xl w-full max-w-sm p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                <h3 class="font-cinzel text-sm font-bold text-gold-300 flex items-center gap-2">
+                    <i class="fa-regular fa-clock text-crimson-500"></i>
+                    Edit Event Time
+                </h3>
+                <button id="closeEditTimeModalBtn" type="button" class="text-gray-300 hover:text-white transition p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <input
+                    id="editTimeInput"
+                    type="text"
+                    value="2:00 PM Onwards"
+                    class="w-full bg-obsidian border border-gold-400/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-300"
+                >
+                <button id="saveTimeBtn" type="button" class="w-full bg-gradient-to-r from-gold-400 to-gold-200 text-obsidian font-bold text-sm py-2.5 rounded-xl shadow-lg hover:brightness-110 transition cursor-pointer">
+                    Update Time
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 border border-gold-300/65 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-gold-300"></i>
+        <span id="toastText">Done!</span>
+    </div>
+
+    <script>
+        (function () {
+            const landingScreen = document.getElementById('landingScreen');
+            const mainCardSection = document.getElementById('mainCardSection');
+            const landingGuestInput = document.getElementById('landingGuestInput');
+            const cardGuestBanner = document.getElementById('cardGuestBanner');
+            const tiltCard = document.getElementById('tiltCard');
+            const revealEls = document.querySelectorAll('.reveal');
+
+            // Read ?name= parameter from URL and pre-fill input
+            const params = new URLSearchParams(window.location.search);
+            const urlName = (params.get('name') || '').trim();
+            let currentGuestName = urlName;
+            if (urlName) {
+                landingGuestInput.value = urlName;
+            }
+
+            // Toast notification helper
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            let toastTimer;
+            function showToast(msg) {
+                toastText.textContent = msg;
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                    toast.classList.remove('opacity-100');
+                }, 2400);
+            }
+
+            // Apply guest name dynamically
+            function applyGuestName(name) {
+                const cleaned = (name || '').trim();
+                currentGuestName = cleaned;
+                cardGuestBanner.textContent = cleaned || 'Honored Guest';
+            }
+
+            // Staggered inner card entrance animation
+            function triggerInnerReveal() {
+                revealEls.forEach(el => el.classList.remove('is-visible'));
+                void document.body.offsetWidth;
+                revealEls.forEach(el => {
+                    const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+                    setTimeout(() => el.classList.add('is-visible'), delay);
+                });
+            }
+
+            // Open Invitation Button Handler
+            document.getElementById('openInvitationBtn').addEventListener('click', () => {
+                applyGuestName(landingGuestInput.value || urlName);
+                spawnConfettiBurst();
+
+                landingScreen.classList.add('landing-exit');
+                setTimeout(() => {
+                    landingScreen.classList.add('hidden');
+                    mainCardSection.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        mainCardSection.classList.remove('card-enter-hidden');
+                        mainCardSection.classList.add('card-enter-visible');
+                        triggerInnerReveal();
+                    });
+                }, 500);
+            });
+
+            // Replay Animation Button
+            document.getElementById('replayBtn').addEventListener('click', () => {
+                spawnConfettiBurst();
+                triggerInnerReveal();
+            });
+
+            // Print / Save PDF Button
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+            // Subtle 3D Mouse-Tilt Effect (Desktop only)
+            const shareModal = document.getElementById('shareModal');
+            const editTimeModal = document.getElementById('editTimeModal');
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                document.addEventListener('mousemove', (e) => {
+                    if (
+                        mainCardSection.classList.contains('hidden') ||
+                        shareModal.classList.contains('flex') ||
+                        editTimeModal.classList.contains('flex')
+                    ) return;
+                    const rect = tiltCard.getBoundingClientRect();
+                    const dx = (e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2);
+                    const dy = (e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2);
+                    const rotY = Math.max(-5, Math.min(5, dx * 4.5));
+                    const rotX = Math.max(-4, Math.min(4, -dy * 4));
+                    tiltCard.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                });
+                document.addEventListener('mouseleave', () => {
+                    tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            // Live Countdown Timer to Friday, January 1, 2027 (2:00 PM PKT)
+            const targetDate = new Date('2027-01-01T14:00:00+05:00').getTime();
+            const cdDays = document.getElementById('cd-days');
+            const cdHours = document.getElementById('cd-hours');
+            const cdMinutes = document.getElementById('cd-minutes');
+            const cdSeconds = document.getElementById('cd-seconds');
+            const countdownGrid = document.getElementById('countdownGrid');
+            const countdownDone = document.getElementById('countdownDone');
+
+            function updateCountdown() {
+                const diff = targetDate - Date.now();
+                if (diff <= 0) {
+                    countdownGrid.classList.add('hidden');
+                    countdownDone.classList.remove('hidden');
+                    return;
+                }
+                cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                cdHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                cdMinutes.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                cdSeconds.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // Quick Edit Event Time Modal
+            const displayEventTime = document.getElementById('displayEventTime');
+            const editTimeInput = document.getElementById('editTimeInput');
+            document.getElementById('openEditTimeBtn').addEventListener('click', () => {
+                editTimeInput.value = displayEventTime.textContent.trim();
+                tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                editTimeModal.classList.remove('hidden');
+                editTimeModal.classList.add('flex');
+            });
+            function closeEditTimeModal() {
+                editTimeModal.classList.add('hidden');
+                editTimeModal.classList.remove('flex');
+            }
+            document.getElementById('closeEditTimeModalBtn').addEventListener('click', closeEditTimeModal);
+            editTimeModal.addEventListener('click', (e) => { if (e.target === editTimeModal) closeEditTimeModal(); });
+            document.getElementById('saveTimeBtn').addEventListener('click', () => {
+                const val = editTimeInput.value.trim();
+                if (val) {
+                    displayEventTime.textContent = val;
+                    showToast('Event time updated!');
+                }
+                closeEditTimeModal();
+            });
+
+            // Create Guest Link / Share on WhatsApp Modal
+            const shareGuestInput = document.getElementById('shareGuestInput');
+            const generatedUrlBox = document.getElementById('generatedUrlBox');
+
+            function buildShareUrl(guestName) {
+                const base = window.location.href.split('?')[0].split('#')[0];
+                const g = (guestName || '').trim();
+                return g ? `${base}?name=${encodeURIComponent(g)}` : base;
+            }
+            function refreshShareUrl() {
+                generatedUrlBox.value = buildShareUrl(shareGuestInput.value);
+            }
+            document.getElementById('openShareModalBtn').addEventListener('click', () => {
+                shareGuestInput.value = currentGuestName;
+                refreshShareUrl();
+                tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                shareModal.classList.remove('hidden');
+                shareModal.classList.add('flex');
+            });
+            function closeShareModal() {
+                shareModal.classList.add('hidden');
+                shareModal.classList.remove('flex');
+            }
+            document.getElementById('closeShareModalBtn').addEventListener('click', closeShareModal);
+            shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShareModal(); });
+            shareGuestInput.addEventListener('input', refreshShareUrl);
+
+            // Copy URL (execCommand fallback for iFrame safety)
+            document.getElementById('copyUrlBtn').addEventListener('click', () => {
+                generatedUrlBox.select();
+                generatedUrlBox.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    showToast('Personalized link copied!');
+                } catch {
+                    showToast('Please select and copy the URL');
+                }
+            });
+
+            // Share directly via WhatsApp
+            document.getElementById('sendWhatsAppBtn').addEventListener('click', () => {
+                const guest = shareGuestInput.value.trim();
+                const url = buildShareUrl(guest);
+                const eventTime = displayEventTime.textContent.trim();
+                const greeting = guest ? `Dear *${guest}*,` : 'Dear *Honored Guest*,';
+                const message =
+`✨ *GRAND OPENING CEREMONY* ✨
+
+${greeting}
+You are cordially invited to the Grand Opening of *Prime Media House & Dawood Scents*.
+
+📅 *Date:* Friday, January 1, 2027
+⏰ *Time:* ${eventTime}
+📍 *Venue:* Khan Baba Plaza, Kholader Chowk, Charsadda
+
+Open your personalized invitation card here:
+${url}
+
+*Warm Regards,*
+Muhammad Dawood
+Founder & CEO — Prime Media House & Dawood Scents`;
+
+                window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            // ==========================================
+            // CANVAS: GOLD/CRIMSON SPARKS + 160 CONFETTI
+            // ==========================================
+            const canvas = document.getElementById('fxCanvas');
+            const ctx = canvas.getContext('2d');
+            let sparks = [];
+            let confetti = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            class Spark {
+                constructor() { this.reset(true); }
+                reset(randomY = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = randomY ? Math.random() * canvas.height : canvas.height + 10;
+                    this.r = Math.random() * 2.2 + 0.6;
+                    this.vy = -(Math.random() * 0.65 + 0.2);
+                    this.vx = (Math.random() - 0.5) * 0.35;
+                    this.isGold = Math.random() > 0.32;
+                    this.alpha = Math.random() * 0.65 + 0.2;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.y < -12) this.reset(false);
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isGold ? `rgba(255, 215, 0, ${this.alpha})` : `rgba(214, 31, 38, ${this.alpha})`;
+                    ctx.shadowColor = this.isGold ? '#FFD700' : '#D61F26';
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                }
+            }
+
+            class ConfettiPiece {
+                constructor(cx, cy) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 10 + 3.4;
+                    this.x = cx;
+                    this.y = cy;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - 3.5;
+                    this.size = Math.random() * 6 + 3.5;
+                    this.color = ['#FFD700', '#F5C542', '#D61F26', '#E62E35', '#FFFFFF'][Math.floor(Math.random() * 5)];
+                    this.alpha = 1;
+                    this.rot = Math.random() * Math.PI;
+                    this.vRot = (Math.random() - 0.5) * 0.26;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.22;
+                    this.vx *= 0.985;
+                    this.rot += this.vRot;
+                    this.alpha -= 0.0125;
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rot);
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 0;
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.58);
+                    ctx.restore();
+                }
+            }
+
+            function spawnConfettiBurst() {
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                for (let i = 0; i < 160; i++) {
+                    confetti.push(new ConfettiPiece(cx, cy));
+                }
+            }
+
+            function initFx() {
+                resizeCanvas();
+                sparks = [];
+                const count = Math.min(65, Math.floor((canvas.width * canvas.height) / 15000));
+                for (let i = 0; i < count; i++) sparks.push(new Spark());
+            }
+
+            function animateFx() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const s of sparks) { s.update(); s.draw(); }
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    confetti[i].update();
+                    confetti[i].draw();
+                    if (confetti[i].alpha <= 0) confetti.splice(i, 1);
+                }
+                requestAnimationFrame(animateFx);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.addEventListener('load', () => {
+                initFx();
+                animateFx();
+            });
+        })();
+    </script>
+</body>
+</html>
